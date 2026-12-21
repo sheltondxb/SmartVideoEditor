@@ -54,8 +54,9 @@ textarea{width:100%;background:var(--panel);color:var(--ink);border:0;border-rad
 #prog{position:fixed;inset:0;z-index:6;background:#0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-shadow:0 2px 8px #000}#prog b{font-size:72px}#prog progress{width:70%;height:14px;accent-color:#00c9e0}
 .hd img.logo{width:64px;height:64px;border-radius:15px}
 .clip{position:relative}.h{position:absolute;top:0;bottom:0;width:16px;background:#ffd400;color:#000;line-height:54px;touch-action:none;z-index:2}.tm{position:absolute;top:18px;z-index:3;padding:0;width:26px;height:26px;background:#fff;color:#000}#ruler{position:relative;height:16px;width:max-content;min-width:100%;font-size:10px}#ruler span{position:absolute;border-left:1px solid;padding-left:2px}#wrap{height:240px}
+.item{padding:0 20px;touch-action:pan-x}.item.on{touch-action:none;background:var(--hi);color:#001a1e}
 </style></head><body>
-<div id="home"><div class="hd"><img class="logo" src="icon-192.png" alt="Smart Video Editor icon"><div><h1>Smart Video <b>Editor</b></h1><small>Create • Edit • Share · v5.0</small></div><button id="theme2" aria-label="Light or dark theme">⚙</button></div><svg class="ban" viewBox="0 0 360 140"><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#14366b"/><stop offset=".6" stop-color="#e86a3a"/><stop offset="1" stop-color="#3b1c5a"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h360v140H0z"/><circle cx="285" cy="70" r="18" fill="#ffd36b"/><path fill="#4a2a55" d="M0 140L90 85l50 25 70-35 60 40 90-30v55z"/><path fill="#120d1c" d="M170 140l60-38 25-6 30 14 45 30z"/><circle cx="252" cy="60" r="7" fill="#120d1c"/><path fill="#120d1c" d="M242 97l3-28h14l5 20 12 8z"/><g font-family="Marker Felt,cursive" fill="#fff" font-size="21"><text x="20" y="42">Turn Your</text><text x="20" y="68">Moments into</text><text x="20" y="104" font-size="27" fill="#ffe600">Amazing Videos</text></g></svg><button id="new"><span>+</span> New Project</button><div class="grid"><button class="tile" data-t="Auto Cut"><i>✨</i>Auto Cut</button><button class="tile" data-t="Templates"><i>🖼</i>Templates</button><button class="tile" data-t="Effects"><i>⭐</i>Effects</button><button class="tile" data-t="Text"><i>T</i>Text</button><button class="tile" data-t="Music"><i>♫</i>Music</button><button class="tile" data-t="Stickers"><i>☺</i>Stickers</button><button class="tile" data-t="Overlay"><i>◈</i>Overlay</button><button class="tile" data-t="Filters"><i>◐</i>Filters</button><button class="tile" data-t="Ratio"><i>⌗</i>Ratio</button><button class="tile" data-t="More"><i>⋯</i>More</button></div><h3 id="th">Trending templates</h3><div class="hs"><button class="tp" data-n="Good Vibes" style="background:linear-gradient(160deg,#0ea5b7,#f9d976)">Good Vibes</button><button class="tp" data-n="With Love" style="background:linear-gradient(160deg,#ff7a45,#5b1a4a)">With Love</button><button class="tp" data-n="Cute Moments" style="background:linear-gradient(160deg,#7bc96f,#ffd86b)">Cute Moments</button><button class="tp" data-n="Travel" style="background:linear-gradient(160deg,#2b7fff,#ffb36b)">Travel</button></div><h3 id="ph">My projects</h3><div class="hs" id="recent"></div><div id="hnav"><button id="hh">⌂<br>Home</button><button id="he">✂<br>Edit</button><button id="hp">▤<br>Projects</button><button id="hs">⚙<br>Theme</button></div></div>
+<div id="home"><div class="hd"><img class="logo" src="icon-192.png" alt="Smart Video Editor icon"><div><h1>Smart Video <b>Editor</b></h1><small>Create • Edit • Share · v5.1</small></div><button id="theme2" aria-label="Light or dark theme">⚙</button></div><svg class="ban" viewBox="0 0 360 140"><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#14366b"/><stop offset=".6" stop-color="#e86a3a"/><stop offset="1" stop-color="#3b1c5a"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h360v140H0z"/><circle cx="285" cy="70" r="18" fill="#ffd36b"/><path fill="#4a2a55" d="M0 140L90 85l50 25 70-35 60 40 90-30v55z"/><path fill="#120d1c" d="M170 140l60-38 25-6 30 14 45 30z"/><circle cx="252" cy="60" r="7" fill="#120d1c"/><path fill="#120d1c" d="M242 97l3-28h14l5 20 12 8z"/><g font-family="Marker Felt,cursive" fill="#fff" font-size="21"><text x="20" y="42">Turn Your</text><text x="20" y="68">Moments into</text><text x="20" y="104" font-size="27" fill="#ffe600">Amazing Videos</text></g></svg><button id="new"><span>+</span> New Project</button><div class="grid"><button class="tile" data-t="Auto Cut"><i>✨</i>Auto Cut</button><button class="tile" data-t="Templates"><i>🖼</i>Templates</button><button class="tile" data-t="Effects"><i>⭐</i>Effects</button><button class="tile" data-t="Text"><i>T</i>Text</button><button class="tile" data-t="Music"><i>♫</i>Music</button><button class="tile" data-t="Stickers"><i>☺</i>Stickers</button><button class="tile" data-t="Overlay"><i>◈</i>Overlay</button><button class="tile" data-t="Filters"><i>◐</i>Filters</button><button class="tile" data-t="Ratio"><i>⌗</i>Ratio</button><button class="tile" data-t="More"><i>⋯</i>More</button></div><h3 id="th">Trending templates</h3><div class="hs"><button class="tp" data-n="Good Vibes" style="background:linear-gradient(160deg,#0ea5b7,#f9d976)">Good Vibes</button><button class="tp" data-n="With Love" style="background:linear-gradient(160deg,#ff7a45,#5b1a4a)">With Love</button><button class="tp" data-n="Cute Moments" style="background:linear-gradient(160deg,#7bc96f,#ffd86b)">Cute Moments</button><button class="tp" data-n="Travel" style="background:linear-gradient(160deg,#2b7fff,#ffb36b)">Travel</button></div><h3 id="ph">My projects</h3><div class="hs" id="recent"></div><div id="hnav"><button id="hh">⌂<br>Home</button><button id="he">✂<br>Edit</button><button id="hp">▤<br>Projects</button><button id="hs">⚙<br>Theme</button></div></div>
 <div class="row"><button id="back">‹ Home</button><select id="ratio" aria-label="Export for" style="margin-left:auto;max-width:45%"><option value="1080x1920">Instagram Reels</option><option value="1080x1920">TikTok</option><option value="1080x1920">YouTube Shorts</option><option value="1080x1920">Facebook Reels</option><option value="1080x1920">Snapchat, Stories</option><option value="720x1280">WhatsApp Status</option><option value="1080x1350">Feed post 4:5</option><option value="1080x1080">Square 1:1</option><option value="1920x1080">YouTube 16:9</option><option value="1280x720">X, LinkedIn</option></select><button id="export" class="main">Export</button></div>
 <div id="prog" hidden><b id="pct">0%</b><progress id="bar" max="100"></progress><span>Exporting. Keep this screen open.</span><button id="cancel">Cancel</button></div>
 <div id="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
@@ -92,13 +93,23 @@ function ui(){const s=$('strip');s.innerHTML='';clips.forEach((c,i)=>{const b=el
   if(i){const t=el('button','tm',s);t.style.left=before(i)*PX-13+'px';t.textContent=c.tr?'◆':'+';t.onclick=()=>{stop();sel=i;panel('edit');ui()}}});
  const r=$('ruler');r.innerHTML='';for(let n=0;n<=Math.ceil(total());n++){const m=el('span','',r);m.style.left=n*PX+'px';m.textContent=n+'s'}r.style.width=total()*PX+40+'px';
  for(const id of['tO','tA','tT'])$(id).innerHTML='';
- for(const l of layers){const b=el('button','item'+(l===L?' on':''),$(l.type==='text'?'tT':'tO'));b.style.left=l.start*PX+'px';b.style.width=l.dur*PX+'px';b.textContent=l.name;b.onclick=()=>{L=l;panel(l.type==='text'?'text':'layer');ui()}}
- el('button','',$('tA')).textContent=music?'♪ '+music.name:'+ Add audio';$('tA').onclick=()=>{panel('audio');if(!music){audio();$('music').click()}};
+ for(const l of layers){const on=l===L,b=el('button','item'+(on?' on':''),$(l.type==='text'?'tT':'tO'));b.textContent=l.name;place(b,l.start,l.dur);b.onclick=()=>{if(L===l)return;L=l;musSel=false;panel(l.type==='text'?'text':'layer');ui()};
+  if(on)bar(b,()=>({at:l.start,len:l.dur,off:0}),(at,len)=>{l.start=at;l.dur=len;$('start').value=at;$('dur').value=len})}
+ if(music){const on=musSel&&!L,b=el('button','item'+(on?' on':''),$('tA'));b.textContent='♪ '+music.name;place(b,music.at||0,mlen());b.onclick=()=>{if(on)return;L=null;musSel=true;panel('audio');ui()};
+  if(on)bar(b,()=>({at:music.at||0,len:mlen(),off:music.off||0}),(at,len,off)=>Object.assign(music,{at,len,off}))}
+ else{const b=el('button','',$('tA'));b.textContent='+ Add audio';b.onclick=()=>{panel('audio');audio();$('music').click()}}
  if(!layers.some(l=>l.type==='text'))el('button','',$('tT')).onclick=()=>panel('text'),$('tT').firstChild.textContent='+ Add text';
  showLp();if(L){for(const k of['start','dur','size'])$(k).value=L[k];if(L.type==='text'){$('tx').value=L.name;for(const k of['font','fx','anim','color','color2'])$(k).value=L[k];$('bold').checked=L.bold;$('ital').checked=L.ital}}
  const c=clips[sel];if(!c)return;
  for(const k of['in','out']){$(k).max=c.v.duration;$(k).value=c[k];$(k+'T').textContent=c[k].toFixed(1)}
  for(const k of['vol','speed','look','tr'])$(k).value=c[k]??'';}
+let musSel=false;const mlen=()=>music.len??Math.max(1,total()-(music.at||0));
+function place(b,at,len){b.style.left=at*PX+'px';b.style.width=len*PX+'px'}
+function bar(b,get,set){const grab=(h,mode)=>{h.onpointerdown=e=>{e.preventDefault();e.stopPropagation();stop();h.setPointerCapture(e.pointerId);const x0=e.clientX,o=get();drag=true;
+  h.onpointermove=m=>{let d=(m.clientX-x0)/PX,{at,len,off}=o;if(mode==='move')at=Math.max(0,at+d);else if(mode==='end')len=Math.max(.5,len+d);else{d=Math.max(-at,Math.min(d,len-.5));if(music&&b.parentNode===$('tA'))d=Math.max(d,-off);at+=d;len-=d;off+=d}
+   set(at,len,off);place(b,at,len);$('msg').textContent=`Starts ${at.toFixed(1)}s, length ${len.toFixed(1)}s`};
+  h.onpointerup=h.onpointercancel=()=>{h.onpointermove=null;drag=false;$('msg').textContent='';ui()}}};
+ grab(b,'move');for(const m of['start','end']){const h=el('span','h',b);h.style[m==='start'?'left':'right']=0;h.textContent=m==='start'?'❮':'❯';h.onclick=e=>e.stopPropagation();grab(h,m)}}
 function panel(p){for(const n of document.querySelectorAll('section'))n.hidden=n.id!==p;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.p===p);showLp()}
 function showLp(){$('lp').hidden=!L||!['text','layer'].includes(document.querySelector('nav .on')?.dataset.p)}
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{panel(b.classList.contains('on')?'':b.dataset.p);if(b.dataset.p==='audio'&&!music){audio();$('music').click()}};
@@ -113,7 +124,7 @@ async function run(i,t){const my=++token,c=clips[i];playing=true;busy=true;$('pl
  c.g.gain.value=muted?0:c.vol;c.v.playbackRate=c.speed;
  try{await c.v.play()}catch{stop();say('Tap Play again.');return}
  if(my!==token)return;
- if(music){music.g.gain.value=+$('mvol').value;music.el.play()}
+ if(music){music.g.gain.value=+$('mvol').value}
  if(rec?.state==='paused')rec.resume();busy=false}
 $('play').onclick=()=>{if(!clips.length)return;audio();if(playing)return stop();prime();
  let i=cur,t=clips[i].v.currentTime;if(t>=clips[i].out-0.1){i=0;t=clips[0].in}if(music&&i===0&&t<=clips[0].in+0.1)music.el.currentTime=0;run(i,Math.max(t,clips[i].in))};
@@ -161,6 +172,7 @@ function draw(){const c=clips[cur],W=cv.width,H=cv.height;x.fillStyle=$('bgc').v
   else drawText(l,t,px,py,w)}
  if(L&&!playing&&!rec&&seen(L,done)){const a=L.x*W,b=L.y*H,n=W*.035;x.strokeStyle='#00c9e0';x.lineWidth=W*.005;x.strokeRect(a-L.bw/2,b-L.bh/2,L.bw,L.bh);x.fillStyle='#00c9e0';x.beginPath();x.arc(a+L.bw/2,b+L.bh/2,n,0,7);x.fill()}
  now=done;
+ if(music){const m=music.el,t=done-(music.at||0);if(playing&&!busy&&t>=0&&t<mlen()){const p=((music.off||0)+t)%(m.duration||1e9);if(!m.seeking&&Math.abs(m.currentTime-p)>.35)m.currentTime=p;if(m.paused)m.play().catch(()=>{})}else if(playing&&!m.paused)m.pause()}
  $('time').textContent=`${done.toFixed(1)} / ${T.toFixed(1)} s`;
  if(playing){auto=done*PX;$('tl').scrollLeft=auto;if(rec){const p=Math.min(100,Math.round(done/T*100));$('pct').textContent=p+'%';$('bar').value=p}
   if(!busy&&c&&(c.v.currentTime>=c.out-.04||c.v.ended)){c.v.pause();if(cur+1<clips.length)run(cur+1,clips[cur+1].in);else{if(rec){const r=rec;rec=null;r.stop()}stop()}}}
@@ -216,7 +228,7 @@ function move(d){stop();const j=sel+d;if(j<0||j>=clips.length)return;[clips[sel]
 $('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);
 $('del').onclick=()=>{stop();clips.splice(sel,1);sel=cur=Math.max(0,sel-1);$('time').textContent='';ui()};
 $('ratio').onchange=e=>{stop();[cv.width,cv.height]=e.target.value.split('x').map(Number)};
-$('music').onchange=e=>{const f=e.target.files[0];if(!f)return;audio();stop();if(music){music.el.src=URL.createObjectURL(f);music.primed=false}else{const el=new Audio(URL.createObjectURL(f));el.loop=true;music={el,g:wire(el)}}music.name=f.name;music.f=f;ui()};
+$('music').onchange=e=>{const f=e.target.files[0];if(!f)return;audio();stop();if(music){music.el.src=URL.createObjectURL(f);music.primed=false}else{const el=new Audio(URL.createObjectURL(f));el.loop=true;music={el,g:wire(el)}}music.name=f.name;music.f=f;music.at=0;music.off=0;music.len=undefined;ui()};
 $('mvol').oninput=e=>{if(music)music.g.gain.value=+e.target.value};
 $('export').onclick=()=>{if(!clips.length)return say('Add a video first.');if(!window.MediaRecorder||!cv.captureStream)return say('This browser cannot export. Update iOS or use Chrome.');
  audio();stop();prime();$('result').querySelector('.main')?.remove();
@@ -234,13 +246,13 @@ const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('video-editor',1);r.on
 const tx=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=no})};
 const SET=['ratio','fit','bgm','bgc','mvol','fade'];
 async function save(){if(!clips.length)return;try{await tx('readwrite',p=>p.put({id:pid,thumb:clips[0].thumb,muted,
- clips:clips.map(({f,name,in:a,out,speed,vol,look,rot,cl,cr,ct,cb,tr,px,py,z})=>({f,name,in:a,out,speed,vol,look,rot,cl,cr,ct,cb,tr,px,py,z})),layers:layers.map(({m,...l})=>l),music:music?.f,bg:bgImg?.f,
+ clips:clips.map(({f,name,in:a,out,speed,vol,look,rot,cl,cr,ct,cb,tr,px,py,z})=>({f,name,in:a,out,speed,vol,look,rot,cl,cr,ct,cb,tr,px,py,z})),layers:layers.map(({m,...l})=>l),music:music?.f,mt:music&&{at:music.at,off:music.off,len:music.len},bg:bgImg?.f,
  set:SET.map(i=>i==='fade'?$(i).checked:$(i).value),ri:$('ratio').selectedIndex}))}catch{$('msg').textContent='Could not save the project. Phone storage may be full.'}}
 function reset(){stop();clips=[];layers=[];music?.el.pause();music=null;bgImg=null;L=null;sel=cur=0;muted=false;$('mute').textContent='Mute clips';$('result').querySelector('.main')?.remove();$('msg').textContent='';$('tl').scrollLeft=0;ui()}
 const media=(f,video)=>new Promise((ok,no)=>{const m=video?document.createElement('video'):new Image();if(video){m.muted=m.playsInline=true;m.preload='auto';m.onloadedmetadata=()=>ok(m)}else m.onload=()=>ok(m);m.onerror=no;m.src=URL.createObjectURL(f);if(video)m.load()});
 function loadMusic(f){const el=new Audio(URL.createObjectURL(f));el.loop=true;music={el,g:wire(el),name:f.name,f}}
 async function open_(p){audio();reset();pid=p.id;$('home').hidden=true;$('msg').textContent='Opening project…';
- try{if(p.music)loadMusic(p.music);for(const c of p.clips)clips.push(await make(URL.createObjectURL(c.f),c));
+ try{if(p.music){loadMusic(p.music);Object.assign(music,p.mt)}for(const c of p.clips)clips.push(await make(URL.createObjectURL(c.f),c));
  for(const l of p.layers)layers.push({...l,m:l.f?await media(l.f,l.type==='video'):undefined});
  if(p.bg){bgImg=await media(p.bg);bgImg.f=p.bg}
  SET.forEach((i,n)=>$(i)[i==='fade'?'checked':'value']=p.set[n]);$('ratio').selectedIndex=p.ri;[cv.width,cv.height]=$('ratio').value.split('x').map(Number);muted=p.muted;$('mute').textContent=muted?'Unmute clips':'Mute clips';$('msg').textContent=''}catch{$('msg').textContent='Some files in this project could not be opened.'}ui()}
@@ -264,10 +276,10 @@ $('new').addEventListener('click',()=>{pending=null;panel('')});
 // undo and redo: record the edit state whenever it changes
 let hist=[],at_=0,hp=null;
 const snap=()=>({c:clips.map(r=>({r,v:{in:r.in,out:r.out,speed:r.speed,vol:r.vol,look:r.look,rot:r.rot,tr:r.tr||'',cl:r.cl||0,cr:r.cr||0,ct:r.ct||0,cb:r.cb||0,px:r.px||0,py:r.py||0,z:r.z||1}})),
- l:layers.map(r=>{const{m,f,bw,bh,...v}=r;return{r,v}}),music});
-const sig=h=>JSON.stringify([h.c.map(o=>[o.r.url,o.v]),h.l.map(o=>o.v),h.music?.name]);
+ l:layers.map(r=>{const{m,f,bw,bh,...v}=r;return{r,v}}),music,mt:music&&{at:music.at,off:music.off,len:music.len}});
+const sig=h=>JSON.stringify([h.c.map(o=>[o.r.url,o.v]),h.l.map(o=>o.v),h.music?.name,h.mt]);
 setInterval(()=>{if(drag||playing||rec||$('home').hidden===false)return;const h=snap();if(hp!==pid){hp=pid;hist=[h];at_=0}else if(sig(h)!==sig(hist[at_])){hist.splice(at_+1,99,h);if(hist.length>50)hist.shift();at_=hist.length-1}},400);
-function jump(d){const h=hist[at_+d];if(!h)return;stop();at_+=d;clips=h.c.map(o=>Object.assign(o.r,o.v));layers=h.l.map(o=>Object.assign(o.r,o.v));music?.el.pause();music=h.music;L=null;sel=cur=Math.max(0,Math.min(sel,clips.length-1));if(clips[cur])go(cur,clips[cur].in);ui()}
+function jump(d){const h=hist[at_+d];if(!h)return;stop();at_+=d;clips=h.c.map(o=>Object.assign(o.r,o.v));layers=h.l.map(o=>Object.assign(o.r,o.v));music?.el.pause();music=h.music;if(music)Object.assign(music,h.mt);L=null;sel=cur=Math.max(0,Math.min(sel,clips.length-1));if(clips[cur])go(cur,clips[cur].in);ui()}
 $('undo').onclick=()=>jump(-1);$('redo').onclick=()=>jump(1);
 ui();recent();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
