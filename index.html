@@ -3,9 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Video Editor">
+<meta name="apple-mobile-web-app-title" content="Smart Video Editor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Video Editor</title>
+<title>Smart Video Editor</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
 <style>
 :root{--bg:#141414;--panel:#242424;--ink:#f4f4f4;--hi:#00c9e0;color-scheme:dark}
 :root[data-theme=light]{--bg:#fff;--panel:#ececef;--ink:#17171a;color-scheme:light}
@@ -41,16 +42,28 @@ textarea{width:100%;background:var(--panel);color:var(--ink);border:0;border-rad
 #home h1{margin:0;font-size:28px}#new{width:100%;padding:34px;font-size:18px;border-radius:16px;margin:18px 0}
 .proj{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #8884}.proj img{width:52px;height:52px;object-fit:cover;border-radius:8px}.proj button:first-of-type{flex:1;text-align:left}
 .fm{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;width:30%}.fm i{border:2px solid;border-radius:3px;height:30px}
+#home{padding-bottom:110px}.hd{display:flex;gap:10px;align-items:center}.hd div{flex:1}#home h1{font-size:22px}h1 b{color:#38a8ff}.logo{width:44px;height:44px;fill:#7a4dff;stroke:#00c9ff;stroke-width:2}
+.ban{width:100%;height:auto;border-radius:16px;margin:14px 0;fill:initial;stroke:none}
+#new{margin:0 0 14px;background:linear-gradient(100deg,#00d0ff,#1524ff 60%,#c000ff);color:#fff;font-weight:700;font-size:20px;border-radius:18px}#new span{display:inline-block;background:#fff;color:#1524ff;border-radius:8px;width:34px;line-height:34px;margin-right:12px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tile{background:none;padding:0;font-size:11px}.tile i{display:flex;align-items:center;justify-content:center;height:52px;background:var(--panel);border-radius:14px;font-style:normal;font-size:24px;color:#b99bff;margin-bottom:4px}
+.hs{display:flex;gap:10px;overflow-x:auto}.tp{flex:none;width:96px;height:112px;border-radius:12px;color:#fff;font:18px "Marker Felt",cursive;text-shadow:0 1px 4px #000}
+.proj{flex:none;width:118px;font-size:12px}.proj img{width:100%;height:68px;object-fit:cover;border-radius:10px}.proj button{padding:5px 8px;margin-top:3px}
+#hnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid #8886;padding-bottom:env(safe-area-inset-bottom)}#hnav button{flex:1;background:none;font-size:12px}
+#wrap{height:224px}.track,.track.v{border:1px solid #8889;border-radius:8px;background:#8881;margin-top:8px;height:40px}.track.v{height:62px;border-color:#00c9e0}#tO{border-color:#b98cff}#tA{border-color:#46d17f}#tT{border-color:#ffb347}
+.track:before{position:absolute;right:100%;margin-right:8px;top:10px;font-size:11px}#strip:before{content:"Video"}#tO:before{content:"Overlay"}#tA:before{content:"Audio"}#tT:before{content:"Text"}
+#prog{position:fixed;inset:0;z-index:6;background:#0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-shadow:0 2px 8px #000}#prog b{font-size:72px}#prog progress{width:70%;height:14px;accent-color:#00c9e0}
+.hd img.logo{width:64px;height:64px;border-radius:15px}
 </style></head><body>
-<div id="home"><h1>Video Editor</h1><small>Version 3.0, works offline</small><button id="new" class="main">+ New video</button><h3>Recent projects</h3><div id="recent"></div><h3>Quick tips</h3><p>Scroll the timeline to move. Tap a clip or layer to select it. Projects are saved on this phone when you tap Home or Export, so also keep your exported videos.</p><button id="theme2">Light / Dark</button></div>
+<div id="home"><div class="hd"><img class="logo" src="icon-192.png" alt="Smart Video Editor icon"><div><h1>Smart Video <b>Editor</b></h1><small>Create • Edit • Share · v4.0</small></div><button id="theme2" aria-label="Light or dark theme">⚙</button></div><svg class="ban" viewBox="0 0 360 140"><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#14366b"/><stop offset=".6" stop-color="#e86a3a"/><stop offset="1" stop-color="#3b1c5a"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h360v140H0z"/><circle cx="285" cy="70" r="18" fill="#ffd36b"/><path fill="#4a2a55" d="M0 140L90 85l50 25 70-35 60 40 90-30v55z"/><path fill="#120d1c" d="M170 140l60-38 25-6 30 14 45 30z"/><circle cx="252" cy="60" r="7" fill="#120d1c"/><path fill="#120d1c" d="M242 97l3-28h14l5 20 12 8z"/><g font-family="Marker Felt,cursive" fill="#fff" font-size="21"><text x="20" y="42">Turn Your</text><text x="20" y="68">Moments into</text><text x="20" y="104" font-size="27" fill="#ffe600">Amazing Videos</text></g></svg><button id="new"><span>+</span> New Project</button><div class="grid"><button class="tile" data-t="Auto Cut"><i>✨</i>Auto Cut</button><button class="tile" data-t="Templates"><i>🖼</i>Templates</button><button class="tile" data-t="Effects"><i>⭐</i>Effects</button><button class="tile" data-t="Text"><i>T</i>Text</button><button class="tile" data-t="Music"><i>♫</i>Music</button><button class="tile" data-t="Stickers"><i>☺</i>Stickers</button><button class="tile" data-t="Overlay"><i>◈</i>Overlay</button><button class="tile" data-t="Filters"><i>◐</i>Filters</button><button class="tile" data-t="Ratio"><i>⌗</i>Ratio</button><button class="tile" data-t="More"><i>⋯</i>More</button></div><h3 id="th">Trending templates</h3><div class="hs"><button class="tp" data-n="Good Vibes" style="background:linear-gradient(160deg,#0ea5b7,#f9d976)">Good Vibes</button><button class="tp" data-n="With Love" style="background:linear-gradient(160deg,#ff7a45,#5b1a4a)">With Love</button><button class="tp" data-n="Cute Moments" style="background:linear-gradient(160deg,#7bc96f,#ffd86b)">Cute Moments</button><button class="tp" data-n="Travel" style="background:linear-gradient(160deg,#2b7fff,#ffb36b)">Travel</button></div><h3 id="ph">My projects</h3><div class="hs" id="recent"></div><div id="hnav"><button id="hh">⌂<br>Home</button><button id="he">✂<br>Edit</button><button id="hp">▤<br>Projects</button><button id="hs">⚙<br>Theme</button></div></div>
 <div class="row"><button id="back">‹ Home</button><select id="ratio" aria-label="Export for" style="margin-left:auto;max-width:45%"><option value="1080x1920">Instagram Reels</option><option value="1080x1920">TikTok</option><option value="1080x1920">YouTube Shorts</option><option value="1080x1920">Facebook Reels</option><option value="1080x1920">Snapchat, Stories</option><option value="720x1280">WhatsApp Status</option><option value="1080x1350">Feed post 4:5</option><option value="1080x1080">Square 1:1</option><option value="1920x1080">YouTube 16:9</option><option value="1280x720">X, LinkedIn</option></select><button id="export" class="main">Export</button></div>
+<div id="prog" hidden><b id="pct">0%</b><progress id="bar" max="100"></progress><span>Exporting. Keep this screen open.</span><button id="cancel">Cancel</button></div>
 <div id="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
 <div class="row"><span id="time">0.0 / 0.0 s</span><button id="play" style="margin:auto">Play</button><button id="mute">Mute clips</button><label class="btn">+ Video<input id="add" type="file" accept="video/*" multiple hidden></label></div>
 <div id="wrap"><div id="tl"><div class="track v" id="strip"></div><div class="track" id="tO"></div><div class="track" id="tA"></div><div class="track" id="tT"></div></div><div id="line"></div></div>
 <div class="row" id="result"><span id="msg" role="status"></span></div>
 <div id="panel">
 <section class="row" id="edit" hidden><h3>Clip actions</h3><button id="split">Split</button><button id="del">Delete</button><button id="left">Move left</button><button id="right">Move right</button><button id="rot">Rotate</button><h3>Speed</h3><select id="speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><h3>Trim</h3><label>Start <span id="inT"></span><input id="in" type="range" step="0.1"></label><label>End <span id="outT"></span><input id="out" type="range" step="0.1"></label><h3>Sound</h3><label>Volume<input id="vol" type="range" min="0" max="1" step="0.05" value="1"></label></section>
-<section class="row" id="crop" hidden><h3>Crop edges</h3><label>Crop left<input id="cl" type="range" min="0" max="0.45" step="0.01" value="0"></label><label>Crop right<input id="cr" type="range" min="0" max="0.45" step="0.01" value="0"></label><label>Crop top<input id="ct" type="range" min="0" max="0.45" step="0.01" value="0"></label><label>Crop bottom<input id="cb" type="range" min="0" max="0.45" step="0.01" value="0"></label></section>
+<section class="row" id="crop" hidden><h3>Drag a corner on the video to crop</h3><button id="creset">Reset crop</button></section>
 <section class="row" id="audio" hidden><h3>Music</h3><label class="btn">Add music<input id="music" type="file" accept="audio/*"  hidden></label><label>Music volume<input id="mvol" type="range" min="0" max="1" step="0.05" value="0.5"></label></section>
 <section class="row" id="layer" hidden><h3>Media</h3><label class="btn">Add video or photo overlay<input id="over" type="file" accept="video/*,image/*"  hidden></label><button class="st">😀</button><button class="st">😂</button><button class="st">😍</button><button class="st">🔥</button><button class="st">❤</button><button class="st">⭐</button><button class="st">👍</button><button class="st">🎉</button><button class="st">✅</button><button class="st">👉</button></section>
 <section class="row" id="text" hidden><h3>Write</h3><textarea id="tx" rows="2" placeholder="Your text"></textarea><button id="addT" class="main">Add text</button><h3>Style</h3><select id="font"><option value="-apple-system">Clean</option><option value="Georgia">Classic</option><option value="Futura">Modern</option><option value="Arial Rounded MT Bold">Rounded</option><option value="Marker Felt">Marker</option><option value="Snell Roundhand">Script</option><option value="American Typewriter">Typewriter</option></select><select id="fx"><option value="outline">Outline</option><option value="shadow">Shadow</option><option value="box">Label box</option><option value="neon">Neon glow</option><option value="grad">Gradient</option></select><select id="anim"><option value="">No animation</option><option value="fade">Fade in</option><option value="pop">Pop</option><option value="rise">Slide up</option><option value="type">Typing</option></select><label>Text color <input id="color" type="color" value="#ffffff">Accent <input id="color2" type="color" value="#ff2d75"></label><label><input id="bold" type="checkbox" checked>Bold <input id="ital" type="checkbox">Italic</label></section>
@@ -81,8 +94,7 @@ function ui(){const s=$('strip');s.innerHTML='';clips.forEach((c,i)=>{const b=el
  showLp();if(L){for(const k of['start','dur','size'])$(k).value=L[k];if(L.type==='text'){$('tx').value=L.name;for(const k of['font','fx','anim','color','color2'])$(k).value=L[k];$('bold').checked=L.bold;$('ital').checked=L.ital}}
  const c=clips[sel];if(!c)return;
  for(const k of['in','out']){$(k).max=c.v.duration;$(k).value=c[k];$(k+'T').textContent=c[k].toFixed(1)}
- for(const k of['vol','speed','look'])$(k).value=c[k];
- for(const k of['cl','cr','ct','cb'])$(k).value=c[k]||0}
+ for(const k of['vol','speed','look'])$(k).value=c[k];}
 function panel(p){for(const n of document.querySelectorAll('section'))n.hidden=n.id!==p;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.p===p);showLp()}
 function showLp(){$('lp').hidden=!L||!['text','layer'].includes(document.querySelector('nav .on')?.dataset.p)}
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>panel(b.classList.contains('on')?'':b.dataset.p);
@@ -115,14 +127,19 @@ function drawText(l,t,px,py,w){const txt=l.type==='text',n=Math.min(1,t/.6),size
   if(l.fx==='neon'){x.shadowColor=l.color2;x.shadowBlur=size*.5;x.fillText(s,0,y)}
   if(l.fx==='grad'){const g=x.createLinearGradient(0,y-size/2,0,y+size/2);g.addColorStop(0,l.color);g.addColorStop(1,l.color2);x.fillStyle=g}
   x.fillText(s,0,y)});x.restore()}
+const cropping=()=>!playing&&!rec&&document.querySelector('nav .on')?.dataset.p==='crop';
+function box(c){const k=Math.min(cv.width/c.v.videoWidth,cv.height/c.v.videoHeight)*.92,w=c.v.videoWidth*k,h=c.v.videoHeight*k;return{x:(cv.width-w)/2,y:(cv.height-h)/2,w,h}}
 function draw(){const c=clips[cur],W=cv.width,H=cv.height;x.fillStyle=$('bgc').value;x.fillRect(0,0,W,H);
  if($('bgm').value==='image'&&bgImg)cover(bgImg,bgImg.width,bgImg.height,Math.max);
- let done=0;const T=total();
+ let done=0;const T=total();$('prog').hidden=!rec;
+ if(cropping()&&c?.v.videoWidth){const b=box(c),W2=b.w*(1-(c.cl||0)-(c.cr||0)),H2=b.h*(1-(c.ct||0)-(c.cb||0)),l=b.x+b.w*(c.cl||0),t=b.y+b.h*(c.ct||0),n=W*.06;
+  x.drawImage(c.v,b.x,b.y,b.w,b.h);x.fillStyle='#000a';x.beginPath();x.rect(b.x,b.y,b.w,b.h);x.rect(l,t,W2,H2);x.fill('evenodd');x.strokeStyle='#fff';x.lineWidth=W*.006;x.strokeRect(l,t,W2,H2);
+  x.fillStyle='#00c9e0';for(const px of[l,l+W2])for(const py of[t,t+H2])x.fillRect(px-n/2,py-n/2,n,n);requestAnimationFrame(draw);return}
  if(c&&c.v.videoWidth){const v=c.v,vw=v.videoWidth,vh=v.videoHeight,sx=vw*(c.cl||0),sy=vh*(c.ct||0),sw=vw-sx-vw*(c.cr||0),sh=vh-sy-vh*(c.cb||0),side=c.rot%180;
   if($('bgm').value==='blur'){tiny.getContext('2d').drawImage(v,0,0,24,24);cover(tiny,24,24,Math.max)}
   const k=($('fit').value==='fit'?Math.min:Math.max)(W/(side?sh:sw),H/(side?sw:sh));
   x.save();x.translate(W/2,H/2);x.rotate(c.rot*Math.PI/180);x.drawImage(v,sx,sy,sw,sh,-sw*k/2,-sh*k/2,sw*k,sh*k);x.restore();
-  const F=LOOK[c.look];if(F){x.save();x.globalCompositeOperation=F[0];x.fillStyle=F[1];x.globalAlpha=F[2];x.fillRect(0,0,W,H);x.restore()}
+  const F0=0,F=LOOK[c.look];if(F){x.save();x.globalCompositeOperation=F[0];x.fillStyle=F[1];x.globalAlpha=F[2];x.fillRect(0,0,W,H);x.restore()}
   const into=(v.currentTime-c.in)/c.speed;
   if($('fade').checked&&playing&&into<.6){x.fillStyle=`rgba(0,0,0,${1-Math.max(0,into)/.6})`;x.fillRect(0,0,W,H)}
   done=before(cur)+Math.max(0,Math.min(len(c),into))}
@@ -132,7 +149,7 @@ function draw(){const c=clips[cur],W=cv.width,H=cv.height;x.fillStyle=$('bgc').v
   if(m){const h=w*(m.videoHeight||m.height)/(m.videoWidth||m.width);if(h)x.drawImage(m,px-w/2,py-h/2,w,h)}
   else drawText(l,t,px,py,w)}
  $('time').textContent=`${done.toFixed(1)} / ${T.toFixed(1)} s`;
- if(playing){auto=done*PX;$('tl').scrollLeft=auto;if(rec)$('msg').textContent=`Exporting ${Math.round(done/T*100)}%. Keep this screen open.`;
+ if(playing){auto=done*PX;$('tl').scrollLeft=auto;if(rec){const p=Math.min(100,Math.round(done/T*100));$('pct').textContent=p+'%';$('bar').value=p}
   if(!busy&&c&&(c.v.currentTime>=c.out-.04||c.v.ended)){c.v.pause();if(cur+1<clips.length)run(cur+1,clips[cur+1].in);else{if(rec){const r=rec;rec=null;r.stop()}stop()}}}
  requestAnimationFrame(draw)}
 draw();
@@ -146,9 +163,14 @@ $('over').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.crea
 for(const[id,k]of[['tx','name'],['font'],['fx'],['anim'],['color'],['color2'],['bold'],['ital']])$(id).oninput=e=>{if(L?.type==='text'){L[k||id]=e.target.type==='checkbox'?e.target.checked:e.target.value}};
 for(const k of['start','dur','size'])$(k).onchange=e=>{if(L){L[k]=+e.target.value;ui()}};
 $('ldel').onclick=()=>{L.m?.pause?.();layers.splice(layers.indexOf(L),1);L=null;ui()};
-let drag=false;const mv=e=>{if(!drag||!L)return;const r=cv.getBoundingClientRect();L.x=(e.clientX-r.left)/r.width;L.y=(e.clientY-r.top)/r.height};
-cv.onpointerdown=e=>{drag=true;cv.setPointerCapture(e.pointerId);mv(e)};cv.onpointermove=mv;cv.onpointerup=()=>drag=false;
-for(const k of['cl','cr','ct','cb'])$(k).oninput=e=>{if(clips[sel])clips[sel][k]=+e.target.value};
+let drag=false,corner=null;const mv=e=>{if(!drag)return;const r=cv.getBoundingClientRect();
+ if(corner){const c=clips[cur],b=box(c),u=((e.clientX-r.left)/r.width*cv.width-b.x)/b.w,v=((e.clientY-r.top)/r.height*cv.height-b.y)/b.h,lim=(n,o)=>Math.max(0,Math.min(n,.9-(o||0)));
+  if(corner[0])c.cr=lim(1-u,c.cl);else c.cl=lim(u,c.cr);if(corner[1])c.cb=lim(1-v,c.ct);else c.ct=lim(v,c.cb);return}
+ if(!L)return;L.x=(e.clientX-r.left)/r.width;L.y=(e.clientY-r.top)/r.height};
+cv.onpointerdown=e=>{drag=true;corner=null;if(cropping()&&clips[cur]){const c=clips[cur],b=box(c),r=cv.getBoundingClientRect(),u=((e.clientX-r.left)/r.width*cv.width-b.x)/b.w,v=((e.clientY-r.top)/r.height*cv.height-b.y)/b.h;
+  corner=[u>((c.cl||0)+1-(c.cr||0))/2,v>((c.ct||0)+1-(c.cb||0))/2]}cv.setPointerCapture(e.pointerId);mv(e)};cv.onpointermove=mv;cv.onpointerup=()=>drag=false;
+$('creset').onclick=()=>{const c=clips[cur];if(c)c.cl=c.cr=c.ct=c.cb=0};
+$('cancel').onclick=()=>{stop();$('prog').hidden=true};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Unmute clips':'Mute clips';if(playing)clips[cur].g.gain.value=muted?0:clips[cur].vol};
 $('bgi').onchange=e=>{const f=e.target.files[0];if(!f)return;const m=new Image();m.onload=()=>{bgImg=m;m.f=f;$('bgm').value='image'};m.src=URL.createObjectURL(f)};
 const theme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('ve-theme',t)}catch{}};
@@ -192,12 +214,22 @@ async function open_(p){audio();reset();pid=p.id;$('home').hidden=true;$('msg').
  if(p.bg){bgImg=await media(p.bg);bgImg.f=p.bg}
  SET.forEach((i,n)=>$(i)[i==='fade'?'checked':'value']=p.set[n]);$('ratio').selectedIndex=p.ri;[cv.width,cv.height]=$('ratio').value.split('x').map(Number);muted=p.muted;$('mute').textContent=muted?'Unmute clips':'Mute clips';$('msg').textContent=''}catch{$('msg').textContent='Some files in this project could not be opened.'}ui()}
 async function recent(){const r=$('recent');let a=[];try{a=await tx('readonly',p=>p.getAll())}catch{}r.textContent=a.length?'':'No projects yet.';
- for(const p of a.reverse()){const d=el('div','proj',r);el('img','',d).src=p.thumb;el('button','',d).textContent=new Date(p.id).toLocaleString()+', '+p.clips.length+' clip(s)';d.lastChild.onclick=()=>open_(p);const x_=el('button','',d);x_.textContent='Delete';x_.onclick=async()=>{if(x_.textContent==='Delete'){x_.textContent='Tap to confirm';return}await tx('readwrite',s=>s.delete(p.id));recent()}}}
+ a.map((p,i)=>[p,i+1]).reverse().forEach(([p,n])=>{const d=el('div','proj',r),sec=Math.round(p.clips.reduce((t,c)=>t+(c.out-c.in)/c.speed,0)),mb=p.clips.reduce((t,c)=>t+c.f.size,0)/1e6;el('img','',d).src=p.thumb;el('div','',d).textContent='My Video '+String(n).padStart(2,'0');el('small','',d).textContent=`${sec}s • ${mb.toFixed(1)} MB`;d.onclick=()=>open_(p);
+  const q=el('button','',d);q.textContent='Delete';q.onclick=async e=>{e.stopPropagation();if(q.textContent==='Delete'){q.textContent='Confirm';return}await tx('readwrite',o=>o.delete(p.id));recent()}})}
 $('new').onclick=()=>{audio();reset();pid=Date.now();$('home').hidden=true;$('add').click()};
 $('back').onclick=async()=>{stop();await save();$('home').hidden=false;recent()};
 $('export').addEventListener('click',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 for(const b of document.querySelectorAll('.fm'))b.onclick=()=>{stop();$('ratio').selectedIndex=+b.dataset.i;[cv.width,cv.height]=$('ratio').value.split('x').map(Number)};
+let pending=null;const added=$('add').onchange;$('add').onchange=async e=>{await added(e);if(pending&&clips.length){pending();pending=null;ui()}};
+const start=fn=>{$('new').click();pending=fn};
+const GO={'Text':'text','Music':'audio','Stickers':'layer','Overlay':'layer','Filters':'filters','Effects':'filters','Ratio':'format','More':'bg'};
+for(const b of document.querySelectorAll('.tile'))b.onclick=()=>{const n=b.dataset.t;if(n==='Templates')return $('th').scrollIntoView();start(()=>{if(n==='Auto Cut'){for(const c of clips)c.out=Math.min(c.out,c.in+3);$('fade').checked=true}else panel(GO[n])})};
+const TP={'Good Vibes':['warm','grad','Snell Roundhand'],'With Love':['pink','neon','Snell Roundhand'],'Cute Moments':['bright','outline','Marker Felt'],'Travel':['vivid','shadow','Futura']};
+for(const b of document.querySelectorAll('.tp'))b.onclick=()=>start(()=>{const n=b.dataset.n,[look,fx,font]=TP[n];for(const c of clips)c.look=look;$('fade').checked=true;layers.push({type:'text',name:n,x:.5,y:.8,size:.6,start:0,dur:4,color:'#ffffff',color2:'#ff2d75',fx,font,anim:'pop',bold:true})});
+$('hh').onclick=()=>$('home').scrollTo(0,0);$('hp').onclick=()=>$('ph').scrollIntoView();$('hs').onclick=$('theme2').onclick;
+$('he').onclick=()=>{if(clips.length)$('home').hidden=true;else $('new').click()};
+$('new').addEventListener('click',()=>{pending=null;panel('')});
 ui();recent();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
